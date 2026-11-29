@@ -6,53 +6,37 @@
 comandos para mysql server
 */
 
-CREATE DATABASE aquatech;
+CREATE DATABASE sbtrkbase;
 
-USE aquatech;
-
-CREATE TABLE empresa (
-	id INT PRIMARY KEY AUTO_INCREMENT,
-	razao_social VARCHAR(50),
-	cnpj CHAR(14),
-	codigo_ativacao VARCHAR(50)
-);
+USE sbtrkbase;
 
 CREATE TABLE usuario (
 	id INT PRIMARY KEY AUTO_INCREMENT,
 	nome VARCHAR(50),
-	email VARCHAR(50),
-	senha VARCHAR(50),
-	fk_empresa INT,
-	FOREIGN KEY (fk_empresa) REFERENCES empresa(id)
+	email VARCHAR(50) UNIQUE,
+	senha VARCHAR(50)
 );
 
-CREATE TABLE aviso (
+/* acertada: 0 = treinando, 1 = acertada */
+CREATE TABLE manobra_usuario (
 	id INT PRIMARY KEY AUTO_INCREMENT,
-	titulo VARCHAR(100),
-	descricao VARCHAR(150),
+	nome VARCHAR(50),
+	acertada TINYINT DEFAULT 0,
 	fk_usuario INT,
 	FOREIGN KEY (fk_usuario) REFERENCES usuario(id)
 );
 
-create table aquario (
-/* em nossa regra de negócio, um aquario tem apenas um sensor */
+/* concluida: 0 = em andamento, 1 = concluída */
+CREATE TABLE meta_usuario (
 	id INT PRIMARY KEY AUTO_INCREMENT,
-	descricao VARCHAR(300),
-	fk_empresa INT,
-	FOREIGN KEY (fk_empresa) REFERENCES empresa(id)
+	descricao VARCHAR(100),
+	concluida TINYINT DEFAULT 0,
+	fk_usuario INT,
+	FOREIGN KEY (fk_usuario) REFERENCES usuario(id)
 );
 
-/* esta tabela deve estar de acordo com o que está em INSERT de sua API do arduino - dat-acqu-ino */
+/* Usuário que a API usa para falar com o banco (rode logado como root).
+   Troque TROQUE_ESTA_SENHA pela senha que vai no DB_PASSWORD do .env.dev */
+CREATE USER 'usuario_sbtrkbase'@'localhost' IDENTIFIED BY 'TROQUE_ESTA_SENHA';
 
-create table medida (
-	id INT PRIMARY KEY AUTO_INCREMENT,
-	temperatura DECIMAL,
-	momento DATETIME,
-	fk_aquario INT,
-	FOREIGN KEY (fk_aquario) REFERENCES aquario(id)
-);
-
-insert into empresa (razao_social, codigo_ativacao) values ('Empresa 1', 'ED145B');
-insert into empresa (razao_social, codigo_ativacao) values ('Empresa 2', 'A1B2C3');
-insert into aquario (descricao, fk_empresa) values ('Aquário de Estrela-do-mar', 1);
-insert into aquario (descricao, fk_empresa) values ('Aquário de Peixe-dourado', 2);
+GRANT SELECT, INSERT, UPDATE ON sbtrkbase.* TO 'usuario_sbtrkbase'@'localhost';
