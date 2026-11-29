@@ -1,4 +1,4 @@
-let database = require("../database/config")
+let database = require("../database/config");
 
 function listar(idUsuario) {
     console.log("ACESSEI O MANOBRA MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function listar(): ", idUsuario);
@@ -9,23 +9,29 @@ function listar(idUsuario) {
     return database.executar(instrucaoSql);
 }
 
-// Coloque os mesmos parâmetros aqui. Vá para a variável instrucaoSql
 function cadastrar(nome, idUsuario) {
     console.log("ACESSEI O MANOBRA MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function cadastrar():", nome, idUsuario);
-
-    // Insira exatamente a query do banco aqui, lembrando da nomenclatura exata nos valores
-    //  e na ordem de inserção dos dados.
     let instrucaoSql = `
-        INSERT INTO manobra_usuario (nome, fk_usuario) VALUES ('${nome}', ${idUsuario});
+        INSERT INTO manobra_usuario (nome, acertada, fk_usuario) VALUES ('${nome}', 'nao', ${idUsuario});
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
 
-function acertar(id, idUsuario) {
-    console.log("ACESSEI O MANOBRA MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function acertar():", id, idUsuario);
+function acertar(id, idUsuario, acertada) {
+    console.log("ACESSEI O MANOBRA MODEL -> function acertar():", id, idUsuario, acertada);
+    let status = acertada === "sim" ? "sim" : "nao";
     let instrucaoSql = `
-        UPDATE manobra_usuario SET acertada = 1 WHERE id = ${id} AND fk_usuario = ${idUsuario};
+        UPDATE manobra_usuario SET acertada = '${status}' WHERE id = ${id} AND fk_usuario = ${idUsuario};
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+function remover(id, idUsuario) {
+    console.log("ACESSEI O MANOBRA MODEL -> function remover():", id, idUsuario);
+    let instrucaoSql = `
+        DELETE FROM manobra_usuario WHERE id = ${id} AND fk_usuario = ${idUsuario};
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
@@ -34,5 +40,6 @@ function acertar(id, idUsuario) {
 module.exports = {
     listar,
     cadastrar,
-    acertar
+    acertar,
+    remover
 };

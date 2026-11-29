@@ -3,12 +3,16 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de Evolução - SbTrickBase</title>
+    <title>SbTrickBase | Painel de Evolução</title>
     <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/painel.js"></script>
+    <script src="../js/sessao.js"></script>
 </head>
 
-<body>
+<body onload="carregarPainel()">
 
     <header class="header">
         <section>
@@ -23,94 +27,128 @@
                 <a href="../manobras.html">MANOBRAS</a>
                 <a href="../pecas.html">PEÇAS</a>
                 <div class="area-usuario" id="area_usuario">
-                    <a href="../login.html" class="entrar">ENTRAR</a>
+                    <span>E aí, <b id="b_usuario">skater</b></span>
+                    <button type="button" class="sair" onclick="sair()">SAIR</button>
                 </div>
             </div>
         </section>
     </header>
 
-    <section class="evolucao">
+    <main class="evolucao">
         <p class="evolucao-etiqueta">PAINEL DE EVOLUÇÃO</p>
-        <h1>E aí, <span id="nome_usuario"></span>!</h1>
+        <h1>SEU ROLÊ EM DADOS</h1>
 
-        <div class="numeros">
+        <section class="numeros numeros-4">
             <div class="numero">
-                <h2 id="num_acertadas">0</h2>
-                <p>Manobras acertadas</p>
+                <h2 id="qtd_manobras">0</h2>
+                <p>MANOBRAS CADASTRADAS</p>
             </div>
+            <div class="numero">
+                <h2 id="qtd_acertadas">0</h2>
+                <p>MANOBRAS ACERTADAS</p>
+            </div>
+            <div class="numero">
+                <h2 id="total_pontos">0</h2>
+                <p>PONTOS ACUMULADOS</p>
+            </div>
+            <div class="numero">
+                <div class="rank-topo">
+                    <h2 id="rank_usuario">INICIANTE</h2>
+                    <span class="badge-rank" id="badge_rank">LVL 1</span>
+                </div>
+                <div class="barra barra-rank">
+                    <div class="barra-cheia-amarela" id="barra_rank" style="width: 0%;"></div>
+                </div>
+                <p id="texto_rank">0 / 6 PTS PARA PRÓXIMO RANK</p>
+            </div>
+        </section>
 
-            <div class="numero">
-                <h2 id="num_treinando">0</h2>
-                <p>Treinando</p>
-            </div>
-
-            <div class="numero">
-                <h2 id="num_metas">0/0</h2>
-                <p>Metas concluídas</p>
-            </div>
+        <div class="bloco">
+            <h2>RANKINGS</h2>
+            <div id="lista_rankings"></div>
         </div>
 
         <div class="progresso">
-            <p>Progresso geral</p>
-            <p id="texto_progresso">0%</p>
+            <p>PROGRESSO GERAL DO CATÁLOGO</p>
+            <p id="pct_geral">0%</p>
         </div>
-        <div class="barra" id="barra"></div>
+        <div class="barra">
+            <div class="barra-cheia" id="barra_geral" style="width: 0%;"></div>
+        </div>
 
-        <div class="blocos">
-
+        <section class="graficos-painel">
             <div class="bloco">
-                <h2><img src="../assets/imgs/chama-manobras.png" alt="">Manobras</h2>
-
-                <div class="campo">
-                    <input type="text" id="ipt_manobra" list="opcoes_manobras" placeholder="Ex: Kickflip">
-                    <button class="button" onclick="adicionar_manobra()">ADICIONAR</button>
-                </div>
-                <p class="erro" id="aviso_manobra"></p>
-
-                <datalist id="opcoes_manobras">
-                    <option value="Remada e Equilíbrio">
-                    <option value="Ollie">
-                    <option value="Manual">
-                    <option value="Drop-in">
-                    <option value="Shove-it">
-                    <option value="Kickflip">
-                    <option value="Heelflip">
-                    <option value="50-50">
-                    <option value="Boardslide">
-                    <option value="Tre Flip">
-                    <option value="Hardflip">
-                    <option value="Impossible">
-                </datalist>
-
-                <div id="lista_manobras">
-                    <p class="vazio">Nenhuma manobra ainda. Comece pelo ollie!</p>
-                </div>
+                <h2 class="titulo-grafico">PROGRESSO POR DIFICULDADE</h2>
+                <div id="progresso_dificuldade"></div>
             </div>
 
             <div class="bloco">
-                <h2><img src="../assets/imgs/alvo-metas.png" alt="">Metas</h2>
-
-                <div class="campo">
-                    <input type="text" id="ipt_meta" placeholder="Ex: Dropar na mini ramp">
-                    <button class="button" onclick="adicionar_meta()">ADICIONAR</button>
+                <div class="rosca-topo">
+                    <h2 class="titulo-grafico">ROSCA DE PERFIL</h2>
+                    <select id="filtro_rosca" onchange="atualizarRosca()">
+                        <option value="acertadas">Acertadas</option>
+                        <option value="cadastradas">Treinando / Cadastradas</option>
+                    </select>
                 </div>
-                <p class="erro" id="aviso_meta"></p>
-
-                <div id="lista_metas">
-                    <p class="vazio">Defina sua primeira meta.</p>
+                <div class="rosca-canvas-box">
+                    <canvas id="grafico_rosca"></canvas>
                 </div>
             </div>
 
-        </div>
-    </section>
+            <div class="bloco mapa-bloco">
+                <div class="mapa-topo">
+                    <h2 class="titulo-grafico">MAPA DAS 12 MANOBRAS</h2>
+                    <div class="mapa-legenda">
+                        <span><i class="leg-box leg-acertada"></i> Acertada</span>
+                        <span><i class="leg-box leg-treinando"></i> Treinando</span>
+                        <span><i class="leg-box leg-pendente"></i> Pendente</span>
+                    </div>
+                </div>
+                <div id="mapa_manobras" class="mapa-grade"></div>
+            </div>
+        </section>
+
+        <section class="blocos">
+            <div class="bloco">
+                <h2>MANOBRAS</h2>
+                <div class="campo">
+                    <select id="select_manobra">
+                        <option value="">Selecione uma manobra</option>
+                        <option value="Remada e Equilíbrio">Remada e Equilíbrio</option>
+                        <option value="Ollie">Ollie</option>
+                        <option value="Manual">Manual</option>
+                        <option value="Drop-in">Drop-in</option>
+                        <option value="Shove-it">Shove-it</option>
+                        <option value="Kickflip">Kickflip</option>
+                        <option value="Heelflip">Heelflip</option>
+                        <option value="50-50">50-50</option>
+                        <option value="Boardslide">Boardslide</option>
+                        <option value="Tre Flip">Tre Flip</option>
+                        <option value="Hardflip">Hardflip</option>
+                        <option value="Impossible">Impossible</option>
+                    </select>
+                    <button type="button" class="button" onclick="cadastrarManobra()">ADICIONAR</button>
+                </div>
+                <p class="erro" id="erro_manobra"></p>
+                <div id="lista_manobras"></div>
+            </div>
+
+            <div class="bloco">
+                <h2>METAS</h2>
+                <div class="campo">
+                    <input type="text" id="input_meta" placeholder="Ex: Mandar kickflip no solo">
+                    <button type="button" class="button" onclick="cadastrarMeta()">SALVAR</button>
+                </div>
+                <p class="erro" id="erro_meta"></p>
+                <div id="lista_metas"></div>
+            </div>
+        </section>
+    </main>
 
     <footer class="rodape">
         <div class="logo"><span class="logo-laranja">Trk</span>Base<span class="logo-laranja">.</span></div>
         <p>Feito por skatista, para skatistas. Skate or die. ☠️</p>
     </footer>
-
-    <script src="../js/painel.js"></script>
-    <script src="../js/sessao.js"></script>
 
 </body>
 

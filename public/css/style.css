@@ -824,21 +824,22 @@ body {
 }
 
 /* Painel de evolução */
+/* Painel de evolução */
 .evolucao {
-    padding: 40px 40px 60px;
+    padding: 20px 32px 32px;
 }
 
 .evolucao-etiqueta {
-    margin: 0 0 8px;
-    font-size: 14px;
+    margin: 0 0 4px;
+    font-size: 12px;
     font-weight: bold;
     color: #ff5500;
 }
 
 .evolucao h1 {
-    margin: 0 0 30px;
-    font-size: 48px;
-    line-height: 1.1;
+    margin: 0 0 16px;
+    font-size: 32px;
+    line-height: 1.05;
     text-transform: uppercase;
 }
 
@@ -846,25 +847,27 @@ body {
 .numeros {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 12px;
 }
 
 .numero {
-    padding: 24px;
+    padding: 14px 16px;
     background-color: #262626;
     border: 2px solid white;
-    box-shadow: 6px 6px 0 #ff5500;
+    box-shadow: 4px 4px 0 #ff5500;
 }
 
 .numero h2 {
     margin: 0;
-    font-size: 48px;
+    font-size: 28px;
+    line-height: 1.1;
     color: #ff5500;
+    word-break: break-word;
 }
 
 .numero p {
-    margin: 0;
-    font-size: 12px;
+    margin: 4px 0 0;
+    font-size: 11px;
     text-transform: uppercase;
     color: #aaaaaa;
 }
@@ -873,8 +876,8 @@ body {
 .progresso {
     display: flex;
     justify-content: space-between;
-    margin: 30px 0 8px;
-    font-size: 14px;
+    margin: 16px 0 6px;
+    font-size: 12px;
     text-transform: uppercase;
 }
 
@@ -887,7 +890,7 @@ body {
 }
 
 .barra {
-    height: 12px;
+    height: 10px;
     background-color: #3a2218;
 }
 
@@ -900,12 +903,12 @@ body {
 .blocos {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    margin-top: 40px;
+    gap: 18px;
+    margin-top: 18px;
 }
 
 .bloco {
-    padding: 30px;
+    padding: 18px 20px;
     background-color: #262626;
     border: 2px solid #3a3a3a;
 }
@@ -913,27 +916,27 @@ body {
 .bloco h2 {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     margin: 0;
-    font-size: 32px;
+    font-size: 20px;
     text-transform: uppercase;
 }
 
 .bloco h2 img {
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
 }
 
 .campo {
     display: flex;
-    gap: 10px;
-    margin-top: 20px;
+    gap: 8px;
+    margin-top: 12px;
 }
 
 .campo input {
     flex: 1;
-    height: 44px;
-    padding: 0 16px;
+    height: 38px;
+    padding: 0 12px;
     background-color: #262626;
     color: white;
     border: 2px solid #3a3a3a;
@@ -945,18 +948,250 @@ body {
 }
 
 .campo .button {
-    padding: 0 20px;
+    height: 38px;
+    padding: 0 16px;
     border: 2px solid white;
     color: #111111;
 }
 
 .bloco .erro {
-    margin: 6px 0 0;
+    margin: 4px 0 0;
 }
 
 .vazio {
-    margin: 20px 0 0;
+    margin: 12px 0 0;
+    font-size: 13px;
     color: #aaaaaa;
+}
+
+/* Extensões dos gráficos no Painel de Evolução */
+.numeros-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.rank-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.badge-rank {
+    flex-shrink: 0;
+    padding: 3px 7px;
+    background-color: #ffd400;
+    color: #111111;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+.barra-rank {
+    height: 8px;
+    margin: 8px 0 6px;
+}
+
+.barra-cheia-amarela {
+    height: 100%;
+    background-color: #ffd400;
+}
+
+.graficos-painel {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.mapa-bloco {
+    grid-column: 1 / -1;
+}
+
+.titulo-grafico {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nivel-barra-box {
+    margin-bottom: 10px;
+}
+
+.nivel-barra-box:last-child {
+    margin-bottom: 0;
+}
+
+.nivel-topo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 12px;
+    color: #cccccc;
+}
+
+.rosca-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.rosca-topo .titulo-grafico {
+    margin: 0;
+}
+
+.rosca-topo select {
+    padding: 4px 8px;
+    background-color: #1a1a1a;
+    color: white;
+    border: 2px solid #3a3a3a;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.rosca-canvas-box {
+    height: 145px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Mapa das 12 manobras */
+.mapa-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.mapa-topo .titulo-grafico {
+    margin: 0;
+}
+
+.mapa-legenda {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    color: #aaaaaa;
+}
+
+.mapa-legenda span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.leg-box {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+}
+
+.leg-acertada { background-color: #ff5500; }
+.leg-treinando { background-color: rgba(255, 85, 0, 0.25); border: 1px dashed #ff5500; }
+.leg-pendente { background-color: #1a1a1a; border: 1px solid #3a3a3a; }
+
+.mapa-grade {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mapa-linha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.mapa-nivel-nome {
+    width: 115px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.mapa-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chip-manobra {
+    padding: 4px 10px;
+    background-color: #1a1a1a;
+    border: 1px solid #3a3a3a;
+    color: #777777;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.chip-acertada-iniciante {
+    background-color: #ffd400;
+    border-color: #ffd400;
+    color: #111111;
+}
+.chip-treinando-iniciante {
+    background-color: rgba(255, 212, 0, 0.15);
+    border: 1px dashed #ffd400;
+    color: #ffd400;
+}
+
+.chip-acertada-intermediario { background-color: #ff5500; border-color: #ff5500; color: #111111; }
+.chip-treinando-intermediario { background-color: rgba(255, 85, 0, 0.15); border: 1px dashed #ff5500; color: #ff5500; }
+
+.chip-acertada-avancado { background-color: #eb352f; border-color: #eb352f; color: white; }
+.chip-treinando-avancado { background-color: rgba(235, 53, 47, 0.15); border: 1px dashed #eb352f; color: #eb352f; }
+
+/* Etiqueta na lista de manobras */
+.item-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.etiqueta-dificuldade {
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #111111;
+}
+
+/* Select e botões do painel */
+.campo select {
+    flex: 1;
+    height: 38px;
+    padding: 0 10px;
+    background-color: #1a1a1a;
+    color: white;
+    border: 2px solid #3a3a3a;
+}
+
+.campo select:focus {
+    outline: none;
+    border-color: #ff5500;
+}
+
+.acoes-item {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.item .btn-remover {
+    border-color: #eb352f;
+    color: #eb352f;
+}
+
+.item .btn-remover:hover {
+    background-color: #eb352f;
+    color: white;
 }
 
 /* Itens adicionados */
@@ -964,15 +1199,17 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 12px 0;
+    gap: 12px;
+    padding: 8px 0;
     border-bottom: 1px solid #3a3a3a;
+    font-size: 14px;
 }
 
 .item button {
-    padding: 4px 12px;
+    padding: 4px 10px;
     background: none;
     border: 2px solid #ff5500;
+    font-size: 12px;
     font-weight: bold;
     color: #ff5500;
     cursor: pointer;
