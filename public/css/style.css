@@ -987,3 +987,37 @@ body {
     color: #aaaaaa;
     text-decoration: line-through;
 }
+
+/* Área do usuário no menu (depois do login) */
+.area-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border: 2px solid white;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #262626;
+}
+
+.sair {
+    padding: 8px 22px;
+    background-color: transparent;
+    border: 2px solid white;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: white;
+    cursor: pointer;
+}
+
+.sair:hover {
+    background-color: white;
+    color: #111111;
+}

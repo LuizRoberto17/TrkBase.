@@ -42,9 +42,27 @@ function criar_conta() {
         tudo_certo = false
     }
 
-    // Se estiver tudo certo
+    // se tudo estiver correto, é enviado
     if (tudo_certo == true) {
-        window.location.href = 'login.html'
+        fetch('/usuarios/cadastrar', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                nomeServer: campo_nome.value,
+                emailServer: campo_email.value,
+                senhaServer: campo_senha.value
+            })
+        }).then(function (resposta) {
+            if (resposta.ok) {
+                window.location.href = 'login.html'
+            } else {
+                aviso_email.innerHTML = '*Não foi possível cadastrar. E-mail já existe?'
+            }
+        }).catch(function (erro) {
+            aviso_senha.innerHTML = '*Sem conexão com o servidor'
+        })
     }
 }
 
