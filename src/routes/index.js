@@ -1,8 +1,9 @@
-var express = require("express");
-var router = express.Router();
+let express = require("express");
+let router = express.Router();
 
+// Quando abrir http://localhost:3333/ vai direto para a página inicial do site
 router.get("/", function (req, res) {
-    res.render("index");
+    res.redirect("/Index-TrkBs.html");
 });
 
 module.exports = router;
