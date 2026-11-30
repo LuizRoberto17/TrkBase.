@@ -38,7 +38,7 @@
         <p class="evolucao-etiqueta">PAINEL DE EVOLUÇÃO</p>
         <h1>SEU ROLÊ EM DADOS</h1>
 
-        <section class="numeros numeros-4">
+        <section class="numeros">
             <div class="numero">
                 <h2 id="qtd_manobras">0</h2>
                 <p>MANOBRAS CADASTRADAS</p>
@@ -59,14 +59,21 @@
                 <div class="barra barra-rank">
                     <div class="barra-cheia-amarela" id="barra_rank" style="width: 0%;"></div>
                 </div>
-                <p id="texto_rank">0 / 6 PTS PARA PRÓXIMO RANK</p>
+                <p id="texto_rank">0 / 6 PTS PARA PRÓXIMO</p>
             </div>
         </section>
 
-        <div class="bloco">
-            <h2>RANKINGS</h2>
-            <div id="lista_rankings"></div>
-        </div>
+        <section class="painel-grade-2">
+            <div class="bloco">
+                <h2 class="titulo-grafico">PROGRESSO POR DIFICULDADE</h2>
+                <div id="progresso_dificuldade"></div>
+            </div>
+
+            <div class="bloco">
+                <h2 class="titulo-grafico">RANKINGS</h2>
+                <div id="lista_rankings"></div>
+            </div>
+        </section>
 
         <div class="progresso">
             <p>PROGRESSO GERAL DO CATÁLOGO</p>
@@ -76,10 +83,17 @@
             <div class="barra-cheia" id="barra_geral" style="width: 0%;"></div>
         </div>
 
-        <section class="graficos-painel">
+        <section class="painel-grade-mapa">
             <div class="bloco">
-                <h2 class="titulo-grafico">PROGRESSO POR DIFICULDADE</h2>
-                <div id="progresso_dificuldade"></div>
+                <div class="mapa-topo">
+                    <h2 class="titulo-grafico">MAPA DAS 12 MANOBRAS</h2>
+                    <div class="mapa-legenda">
+                        <span><i class="leg-box leg-acertada"></i> Acertada</span>
+                        <span><i class="leg-box leg-treinando"></i> Treinando</span>
+                        <span><i class="leg-box leg-pendente"></i> Pendente</span>
+                    </div>
+                </div>
+                <div id="mapa_manobras" class="mapa-grade"></div>
             </div>
 
             <div class="bloco">
@@ -93,18 +107,6 @@
                 <div class="rosca-canvas-box">
                     <canvas id="grafico_rosca"></canvas>
                 </div>
-            </div>
-
-            <div class="bloco mapa-bloco">
-                <div class="mapa-topo">
-                    <h2 class="titulo-grafico">MAPA DAS 12 MANOBRAS</h2>
-                    <div class="mapa-legenda">
-                        <span><i class="leg-box leg-acertada"></i> Acertada</span>
-                        <span><i class="leg-box leg-treinando"></i> Treinando</span>
-                        <span><i class="leg-box leg-pendente"></i> Pendente</span>
-                    </div>
-                </div>
-                <div id="mapa_manobras" class="mapa-grade"></div>
             </div>
         </section>
 

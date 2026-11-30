@@ -16,6 +16,13 @@ let catalogo = [
     { nome: "Impossible", dif: "Avançado", pts: 3 }
 ];
 
+let rankings = [
+    { nivel: "LVL 1", nome: "Iniciante", min: 0, max: 5, prox: 6 },
+    { nivel: "LVL 2", nome: "Intermediário", min: 6, max: 13, prox: 14 },
+    { nivel: "LVL 3", nome: "Avançado", min: 14, max: 21, prox: 22 },
+    { nivel: "LVL 4", nome: "Lenda", min: 22, max: null, prox: null }
+];
+
 let cores = { "Iniciante": "#ffd400", "Intermediário": "#ff5500", "Avançado": "#eb352f" };
 let sufixos = { "Iniciante": "iniciante", "Intermediário": "intermediario", "Avançado": "avancado" };
 let niveis = ["Iniciante", "Intermediário", "Avançado"];
@@ -31,8 +38,19 @@ function infoCatalogo(nome) {
 }
 
 function carregarPainel() {
-    if (!idUsuario) { window.location = "../login.html"; return; }
-    if (nomeUsuario) document.getElementById("b_usuario").innerHTML = nomeUsuario;
+    idUsuario = sessionStorage.ID_USUARIO;
+    nomeUsuario = sessionStorage.NOME_USUARIO;
+
+    if (!idUsuario) {
+        window.location = "../login.html";
+        return;
+    }
+
+    let bUsuario = document.getElementById("b_usuario");
+    if (bUsuario && nomeUsuario) {
+        bUsuario.innerHTML = nomeUsuario;
+    }
+
     buscarManobras();
     buscarMetas();
 }
@@ -61,7 +79,12 @@ function buscarManobras() {
             mostrarManobras();
             atualizarTudo();
         })
-        .catch(function (e) { console.log("Erro listar manobras:", e); });
+        .catch(function (e) {
+            console.log("Erro listar manobras:", e);
+            manobrasUser = [];
+            mostrarManobras();
+            atualizarTudo();
+        });
 }
 
 function cadastrarManobra() {
@@ -265,7 +288,11 @@ function buscarMetas() {
                 let acao = ok ? `<span>CONCLUÍDA</span>` : `<button type="button" onclick="concluirMeta(${metas[i].id})">CONCLUIR</button>`;
                 div.innerHTML += `<div class="item"><span class="${ok ? "feito" : ""}">${metas[i].descricao}</span>${acao}</div>`;
             }
-        }).catch(function (e) { console.log("Erro listar metas:", e); });
+        }).catch(function (e) {
+            console.log("Erro listar metas:", e);
+            let div = document.getElementById("lista_metas");
+            if (div) div.innerHTML = `<p class="vazio">Nenhuma meta criada ainda.</p>`;
+        });
 }
 
 function cadastrarMeta() {
@@ -292,10 +319,3 @@ function concluirMeta(id) {
     }).then(function (r) { if (r.ok) buscarMetas(); })
         .catch(function (e) { console.log("Erro concluir meta:", e); });
 }
-
-let rankings = [
-    { nivel: "LVL 1", nome: "Iniciante", min: 0, max: 5, prox: 6 },
-    { nivel: "LVL 2", nome: "Intermediário", min: 6, max: 13, prox: 14 },
-    { nivel: "LVL 3", nome: "Avançado", min: 14, max: 21, prox: 22 },
-    { nivel: "LVL 4", nome: "Lenda", min: 22, max: null, prox: null }
-];
