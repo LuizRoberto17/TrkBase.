@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heelflip - SbTrickBase</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/sessao.js"></script>
+    <script src="../js/detalhe-manobra.js"></script>
+</head>
+
+<body data-manobra="heelflip" onload="iniciarManobra()">
+
+    <header class="header">
+        <section>
+            <div class="logo">
+                <span class="logo-laranja">Trk</span>Base<span class="logo-laranja">.</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="../Index-TrkBs.html">INICIO</a>
+                <a href="../historia.html">HISTÓRIA</a>
+                <a href="../icones.html">ÍCONES</a>
+                <a href="../manobras.html">MANOBRAS</a>
+                <a href="../pecas.html">PEÇAS</a>
+                <div class="area-usuario" id="area_usuario">
+                    <a href="../login.html" class="entrar">ENTRAR</a>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <main class="detalhe">
+        <a href="../manobras.html" class="voltar">← Todas as manobras</a>
+
+        <p class="etiqueta-manobra">ESCOLA DE RUA / INTERMEDIÁRIO</p>
+        <h1>HEELFLIP</h1>
+        <p class="descricao-manobra">
+            O heelflip faz o shape girar no sentido oposto ao kickflip. Salte e estale a tail; deslize o pé da frente até o nose e estenda o calcanhar para fora pela quina. Mantenha o corpo sobre o skate, recolha os pés e espere a lixa voltar antes de aterrissar.
+        </p>
+
+        <hr class="linha-divisoria">
+
+        <section>
+            <h2>POSIÇÃO DOS PÉS</h2>
+
+            <div class="botoes-base">
+                <button type="button" id="btn_regular" class="ativo" onclick="mudarBase('regular')">
+                    Regular · esquerdo à frente
+                </button>
+                <button type="button" id="btn_goofy" onclick="mudarBase('goofy')">
+                    Goofy · direito à frente
+                </button>
+            </div>
+
+            <div class="grade-detalhe">
+                <img id="img_base" src="../assets/manobras/heelflip-regular.png" alt="Posição dos pés" class="img-base">
+
+                <div>
+                    <div class="bloco-pe">
+                        <span class="num-pe laranja">1</span>
+                        <div>
+                            <h3 id="titulo_pe1">PÉ DA FRENTE · ESQUERDO</h3>
+                            <p id="texto_pe1">Logo atrás dos parafusos dianteiros, com os dedos um pouco para fora da borda. O calcanhar faz o flick pela quina do nose.</p>
+                        </div>
+                    </div>
+
+                    <div class="bloco-pe">
+                        <span class="num-pe amarelo">2</span>
+                        <div>
+                            <h3 id="titulo_pe2">PÉ DE TRÁS · DIREITO</h3>
+                            <p id="texto_pe2">Centralizado na ponta da tail. Dê um pop reto e suba a perna para não bloquear o giro.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="obs-base">Vista de cima · posição inicial sugerida; ajuste à sua base e conforto.</p>
+        </section>
+
+        <hr class="linha-divisoria">
+
+        <section class="grade-detalhe">
+            <div>
+                <h2>COMO MANDAR</h2>
+
+                <div class="passo-item"><span>01</span>
+                    <p>Pé da frente com os dedos para fora da borda</p>
+                </div>
+                <div class="passo-item"><span>02</span>
+                    <p>Estale a tail</p>
+                </div>
+                <div class="passo-item"><span>03</span>
+                    <p>Chute com o calcanhar para frente e fora</p>
+                </div>
+                <div class="passo-item"><span>04</span>
+                    <p>Recolha os pés e aterrisse</p>
+                </div>
+
+                <div class="dica-box">
+                    <span>💡</span>
+                    <p>Ombros fechados ajudam a manter o shape embaixo de você.</p>
+                </div>
+            </div>
+
+            <div>
+                <h2>A MANOBRA EM AÇÃO</h2>
+
+                <a id="link_video" href="http://www.youtube.com/watch?v=d1nHqdHn8sI" target="_blank"
+                    rel="noopener noreferrer" class="box-video">
+                    <img id="img_video" src="https://img.youtube.com/vi/d1nHqdHn8sI/hqdefault.jpg"
+                        alt="Capa do vídeo no YouTube" class="capa-video">
+                    <div class="overlay-video">
+                        <span>▶ Assistir no YouTube</span>
+                        <div>
+                            <strong id="video_titulo">COMO MANDAR - HEELFLIP</strong>
+                            <small id="video_canal">SKTBR · SkatistaBR</small>
+                        </div>
+                    </div>
+                </a>
+
+                <div class="rodape-video">
+                    <span>SKTBR · vídeo em português</span>
+                    <a id="link_video_texto" href="http://www.youtube.com/watch?v=d1nHqdHn8sI" target="_blank"
+                        rel="noopener noreferrer">Abrir no YouTube ↗</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="logo"><span class="logo-laranja">Trk</span>Base<span class="logo-laranja">.</span></div>
+        <p>Feito por skatista, para skatistas. Skate or die. ☠️</p>
+    </footer>
+
+</body>
+
+</html>

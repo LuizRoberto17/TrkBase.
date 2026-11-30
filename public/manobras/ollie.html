@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ollie - SbTrickBase</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/sessao.js"></script>
+    <script src="../js/detalhe-manobra.js"></script>
+</head>
+
+<body data-manobra="ollie" onload="iniciarManobra()">
+
+    <header class="header">
+        <section>
+            <div class="logo">
+                <span class="logo-laranja">Trk</span>Base<span class="logo-laranja">.</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="../Index-TrkBs.html">INICIO</a>
+                <a href="../historia.html">HISTÓRIA</a>
+                <a href="../icones.html">ÍCONES</a>
+                <a href="../manobras.html">MANOBRAS</a>
+                <a href="../pecas.html">PEÇAS</a>
+                <div class="area-usuario" id="area_usuario">
+                    <a href="../login.html" class="entrar">ENTRAR</a>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <main class="detalhe">
+        <a href="../manobras.html" class="voltar">← Todas as manobras</a>
+
+        <p class="etiqueta-manobra">ESCOLA DE RUA / INICIANTE</p>
+        <h1>OLLIE</h1>
+        <p class="descricao-manobra">
+            O ollie é um salto em que o skate sobe junto dos pés, sem usar as mãos. O pé de trás estala a tail enquanto você salta; o pé da frente desliza em direção ao nose e nivela o shape. Recolha as pernas para dar espaço ao skate e aterrisse com os joelhos flexionados.
+        </p>
+
+        <hr class="linha-divisoria">
+
+        <section>
+            <h2>POSIÇÃO DOS PÉS</h2>
+
+            <div class="botoes-base">
+                <button type="button" id="btn_regular" class="ativo" onclick="mudarBase('regular')">
+                    Regular · esquerdo à frente
+                </button>
+                <button type="button" id="btn_goofy" onclick="mudarBase('goofy')">
+                    Goofy · direito à frente
+                </button>
+            </div>
+
+            <div class="grade-detalhe">
+                <img id="img_base" src="../assets/manobras/ollie-regular.png" alt="Posição dos pés" class="img-base">
+
+                <div>
+                    <div class="bloco-pe">
+                        <span class="num-pe laranja">1</span>
+                        <div>
+                            <h3 id="titulo_pe1">PÉ DA FRENTE · ESQUERDO</h3>
+                            <p id="texto_pe1">Entre o meio do shape e os parafusos dianteiros, atravessado. Deslize a lateral do tênis em direção ao nose para levantar e nivelar o skate.</p>
+                        </div>
+                    </div>
+
+                    <div class="bloco-pe">
+                        <span class="num-pe amarelo">2</span>
+                        <div>
+                            <h3 id="titulo_pe2">PÉ DE TRÁS · DIREITO</h3>
+                            <p id="texto_pe2">Com a parte da frente da sola centralizada na ponta da tail. Estale a tail contra o chão e recolha a perna logo depois.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="obs-base">Vista de cima · posição inicial sugerida; ajuste à sua base e conforto.</p>
+        </section>
+
+        <hr class="linha-divisoria">
+
+        <section class="grade-detalhe">
+            <div>
+                <h2>COMO MANDAR</h2>
+
+                <div class="passo-item"><span>01</span>
+                    <p>Pé de trás na ponta da tail, da frente no meio</p>
+                </div>
+                <div class="passo-item"><span>02</span>
+                    <p>Agache e estale a tail no chão</p>
+                </div>
+                <div class="passo-item"><span>03</span>
+                    <p>Deslize o pé da frente para o nose</p>
+                </div>
+                <div class="passo-item"><span>04</span>
+                    <p>Puxe os joelhos e aterrisse nos parafusos</p>
+                </div>
+
+                <div class="dica-box">
+                    <span>💡</span>
+                    <p>Pratique parado na grama ou tapete antes de andar.</p>
+                </div>
+            </div>
+
+            <div>
+                <h2>A MANOBRA EM AÇÃO</h2>
+
+                <a id="link_video" href="http://www.youtube.com/watch?v=pf8JXjOuSRQ" target="_blank"
+                    rel="noopener noreferrer" class="box-video">
+                    <img id="img_video" src="https://img.youtube.com/vi/pf8JXjOuSRQ/hqdefault.jpg"
+                        alt="Capa do vídeo no YouTube" class="capa-video">
+                    <div class="overlay-video">
+                        <span>▶ Assistir no YouTube</span>
+                        <div>
+                            <strong id="video_titulo">COMO MANDAR OLLIE - SKATE PARA INICIANTES</strong>
+                            <small id="video_canal">SKTBR · Skate para Iniciantes</small>
+                        </div>
+                    </div>
+                </a>
+
+                <div class="rodape-video">
+                    <span>SKTBR · vídeo em português</span>
+                    <a id="link_video_texto" href="http://www.youtube.com/watch?v=pf8JXjOuSRQ" target="_blank"
+                        rel="noopener noreferrer">Abrir no YouTube ↗</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="logo"><span class="logo-laranja">Trk</span>Base<span class="logo-laranja">.</span></div>
+        <p>Feito por skatista, para skatistas. Skate or die. ☠️</p>
+    </footer>
+
+</body>
+
+</html>

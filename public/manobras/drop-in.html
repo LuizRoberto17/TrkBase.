@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop-in - SbTrickBase</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/sessao.js"></script>
+    <script src="../js/detalhe-manobra.js"></script>
+</head>
+
+<body data-manobra="drop-in" onload="iniciarManobra()">
+
+    <header class="header">
+        <section>
+            <div class="logo">
+                <span class="logo-laranja">Trk</span>Base<span class="logo-laranja">.</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="../Index-TrkBs.html">INICIO</a>
+                <a href="../historia.html">HISTÓRIA</a>
+                <a href="../icones.html">ÍCONES</a>
+                <a href="../manobras.html">MANOBRAS</a>
+                <a href="../pecas.html">PEÇAS</a>
+                <div class="area-usuario" id="area_usuario">
+                    <a href="../login.html" class="entrar">ENTRAR</a>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <main class="detalhe">
+        <a href="../manobras.html" class="voltar">← Todas as manobras</a>
+
+        <p class="etiqueta-manobra">ESCOLA DE RUA / INTERMEDIÁRIO</p>
+        <h1>DROP-IN</h1>
+        <p class="descricao-manobra">
+            Entre na rampa ou no bowl pela borda, descendo direto na transição. Com a tail apoiada na plataforma e o truck traseiro junto ao coping, posicione os pés e flexione os joelhos. Transfira o corpo para dentro da rampa e pressione a frente do skate até as rodas tocarem a transição. Acompanhe a curva com o corpo, sem recuar.
+        </p>
+
+        <hr class="linha-divisoria">
+
+        <section>
+            <h2>POSIÇÃO DOS PÉS</h2>
+
+            <div class="botoes-base">
+                <button type="button" id="btn_regular" class="ativo" onclick="mudarBase('regular')">
+                    Regular · esquerdo à frente
+                </button>
+                <button type="button" id="btn_goofy" onclick="mudarBase('goofy')">
+                    Goofy · direito à frente
+                </button>
+            </div>
+
+            <div class="grade-detalhe">
+                <img id="img_base" src="../assets/manobras/drop-in-regular.png" alt="Posição dos pés" class="img-base">
+
+                <div>
+                    <div class="bloco-pe">
+                        <span class="num-pe laranja">1</span>
+                        <div>
+                            <h3 id="titulo_pe1">PÉ DA FRENTE · ESQUERDO</h3>
+                            <p id="texto_pe1">Sobre os parafusos dianteiros, atravessado no shape. Pressione a frente para que as rodas dianteiras encontrem a transição.</p>
+                        </div>
+                    </div>
+
+                    <div class="bloco-pe">
+                        <span class="num-pe amarelo">2</span>
+                        <div>
+                            <h3 id="titulo_pe2">PÉ DE TRÁS · DIREITO</h3>
+                            <p id="texto_pe2">Firmemente na tail, mantendo o skate apoiado na plataforma enquanto você prepara a entrada.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="obs-base">Vista de cima · posição inicial sugerida; ajuste à sua base e conforto.</p>
+        </section>
+
+        <hr class="linha-divisoria">
+
+        <section class="grade-detalhe">
+            <div>
+                <h2>COMO MANDAR</h2>
+
+                <div class="passo-item"><span>01</span>
+                    <p>Apoie a tail na plataforma, com o truck traseiro junto à borda</p>
+                </div>
+                <div class="passo-item"><span>02</span>
+                    <p>Pé de trás na tail e pé da frente sobre os parafusos dianteiros</p>
+                </div>
+                <div class="passo-item"><span>03</span>
+                    <p>Flexione os joelhos e transfira o corpo para dentro da rampa, baixando as rodas dianteiras</p>
+                </div>
+                <div class="passo-item"><span>04</span>
+                    <p>Acompanhe a transição com os joelhos flexionados, sem jogar o corpo para trás</p>
+                </div>
+
+                <div class="dica-box">
+                    <span>💡</span>
+                    <p>Comece em uma rampa baixa e suave, com orientação de alguém experiente e saída livre.</p>
+                </div>
+            </div>
+
+            <div>
+                <h2>A MANOBRA EM AÇÃO</h2>
+
+                <a id="link_video" href="http://www.youtube.com/watch?v=nN7fDnIBPmc" target="_blank"
+                    rel="noopener noreferrer" class="box-video">
+                    <img id="img_video" src="https://img.youtube.com/vi/nN7fDnIBPmc/hqdefault.jpg"
+                        alt="Capa do vídeo no YouTube" class="capa-video">
+                    <div class="overlay-video">
+                        <span>▶ Assistir no YouTube</span>
+                        <div>
+                            <strong id="video_titulo">COMO DROPAR - SKATE PARA INICIANTES</strong>
+                            <small id="video_canal">SKTBR · Skate para Iniciantes</small>
+                        </div>
+                    </div>
+                </a>
+
+                <div class="rodape-video">
+                    <span>SKTBR · vídeo em português</span>
+                    <a id="link_video_texto" href="http://www.youtube.com/watch?v=nN7fDnIBPmc" target="_blank"
+                        rel="noopener noreferrer">Abrir no YouTube ↗</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="logo"><span class="logo-laranja">Trk</span>Base<span class="logo-laranja">.</span></div>
+        <p>Feito por skatista, para skatistas. Skate or die. ☠️</p>
+    </footer>
+
+</body>
+
+</html>
